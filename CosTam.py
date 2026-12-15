@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 '''liczba = 127
 print(type(liczba))
 
@@ -32,18 +34,33 @@ krotka4 = (3, 4, 5)
 # takiej samej zawartosci sa identyczne
 # oraz rowne
 
-wysokosc = int(input('wysokosc: '))
-szerokosc = int(input('szerokosc: '))
-lista = []
-for j in range(wysokosc):
-  co = str(input(f'linia: '))
-  podlista = list(co)
-  for i in range(szerokosc):
-    if podlista[i] == '1':
-      podlista[i] = '卐'
-    elif podlista[i] == '0':
-      podlista[i] = '\u2007\u2007'
-  lista.append(podlista)
-for i in lista:
-  i = ''.join(i)
-  print(i)
+lista4 = [5, 9, 11, 4, 9]
+'''lista5 = lista4
+print(lista4 is lista5)'''
+
+lista5 = lista4.copy()
+print(lista4 is lista5)
+print(lista4 == lista5)
+
+lista6 = [[1, 2, 3], [4, 5, 6]]
+lista7 = deepcopy(lista6)
+lista7.append([7, 8, 9])
+print(lista7)
+print(lista6)
+
+lista7[0][1] = 5
+print(lista7)
+print(lista6)
+
+
+
+
+
+
+
+
+
+
+
+
+
